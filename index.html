@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening Magnet Link...</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    .spinner {
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top: 4px solid white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    a {
+      color: white;
+      text-decoration: underline;
+      word-break: break-all;
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+    }
+    .manual {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+    .info {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="spinner"></div>
+    <h1>🧲 Opening Magnet Link...</h1>
+    <p class="info">正在打开你的 App...</p>
+    
+    <div class="manual" id="manual">
+      <p>如果没有自动打开,请点击下方链接:</p>
+      <a href="#" id="magnetLink">手动打开磁力链接</a>
+    </div>
+  </div>
+
+  <script>
+    // 从 URL hash 获取磁力链接
+    const hash = window.location.hash.substring(1);
+    
+    if (hash) {
+      const magnet = decodeURIComponent(hash);
+      
+      // 立即尝试跳转
+      window.location.href = magnet;
+      
+      // 更新手动链接
+      const magnetLink = document.getElementById('magnetLink');
+      magnetLink.href = magnet;
+      
+      // 2秒后显示手动链接
+      setTimeout(() => {
+        document.getElementById('manual').style.display = 'block';
+      }, 2000);
+    } else {
+      // 没有磁力链接参数
+      document.querySelector('.container').innerHTML = `
+        <h1>❌ 错误</h1>
+        <p>缺少磁力链接参数</p>
+        <p class="info">使用方式: 在 URL 后加 #magnet:?xt=...</p>
+      `;
+    }
+  </script>
+</body>
+</html>
